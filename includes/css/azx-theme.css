@@ -1,0 +1,162 @@
+/* Azrael WebKit Host visual skin — presentation only; upstream exploit logic untouched. */
+:root {
+  color-scheme: dark;
+  --Azrael-bg: #080103;
+  --Azrael-panel: rgba(24, 3, 8, .91);
+  --Azrael-panel-2: rgba(55, 5, 16, .88);
+  --Azrael-cyan: #ff3154;
+  --Azrael-blue: #b5092d;
+  --Azrael-line: rgba(255, 49, 84, .42);
+  --Azrael-text: #fff0f2;
+}
+html, body {
+  min-height: 100%;
+  background-color: #050204 !important;
+  color: var(--Azrael-text);
+}
+body {
+  background-image:
+    linear-gradient(rgba(5, 0, 3, .24), rgba(5, 0, 3, .38)),
+    url("../assets/Azrael-red-moon-girl.jpg") !important;
+  background-position: center center !important;
+  background-size: cover !important;
+  background-repeat: no-repeat !important;
+  background-attachment: fixed !important;
+}
+.mainContainer,
+#initial-screen,
+#exploit-main-screen {
+  background: transparent !important;
+}
+#initial-screen { isolation: isolate; }
+#initial-screen::before {
+  content: "Azrael  /  WEBKIT HOST";
+  position: absolute; top: 28px; left: 50%; transform: translateX(-50%);
+  color: var(--Azrael-cyan); font: 800 17px/1.2 system-ui, sans-serif;
+  letter-spacing: .24em; text-align: center; white-space: nowrap;
+  text-shadow: 0 0 10px rgba(255,49,84,.82), 0 0 28px rgba(190,0,42,.55);
+  pointer-events: none;
+}
+#ps-logo-container {
+  background: linear-gradient(145deg, rgba(255,49,84,.16), rgba(120,0,26,.22)) !important;
+  border: 1px solid var(--Azrael-line); box-shadow: 0 0 32px rgba(255,20,60,.18), inset 0 0 24px rgba(255,49,84,.08);
+}
+#ps-logo { filter: drop-shadow(0 0 12px rgba(255,49,84,.55)); fill: var(--Azrael-cyan) !important; }
+#click-to-start-text { color: #ffd0d8 !important; letter-spacing: .08em; text-transform: uppercase; }
+.settings-btn, .about-btn, .theme-btn, #updateCache {
+  background: rgba(35, 4, 12, .94) !important; border: 1px solid var(--Azrael-line) !important;
+  color: #ffd0d8 !important; box-shadow: 0 0 12px rgba(255,20,60,.12);
+}
+.settings-btn:hover, .about-btn:hover, .theme-btn:hover, #updateCache:hover { background: rgba(145,0,35,.48) !important; color: white !important; }
+#choosejb-initial, #exploit-status-panel, #payloadsSection, #about-popup, #settings-popup, #theme-popup {
+  background: var(--Azrael-panel) !important; border: 1px solid var(--Azrael-line) !important;
+  border-radius: 16px !important; box-shadow: 0 12px 40px rgba(0,0,0,.38), 0 0 20px rgba(255,49,84,.08) !important;
+}
+#choosejb-initial h3, #exploit-status-panel h2, #payloads-section-title { color: #fff0f2 !important; letter-spacing: .04em; }
+label[id*="label-initial"], label[id*="label-exploit"] {
+  background: var(--Azrael-panel-2) !important; border: 1px solid rgba(255,49,84,.28) !important;
+  border-radius: 10px !important;
+}
+label[id*="label-initial"]:hover, label[id*="label-exploit"]:hover { border-color: var(--Azrael-cyan) !important; box-shadow: 0 0 14px rgba(255,49,84,.16); }
+button, .secondHostBtn, a.bg-blue-600, #exploitRun, #sendCustomPayloadBtn {
+  transition: background .18s ease, border-color .18s ease, box-shadow .18s ease, transform .18s ease;
+}
+.bg-blue-600, #exploitRun, .secondHostBtn, #sendCustomPayloadBtn {
+  background: linear-gradient(100deg, #850d29, #c0163c) !important;
+  border: 1px solid rgba(255,49,84,.55) !important; color: #fff !important;
+  box-shadow: 0 0 16px rgba(255,20,60,.20);
+}
+.bg-blue-600:hover, #exploitRun:hover, .secondHostBtn:hover, #sendCustomPayloadBtn:hover {
+  background: linear-gradient(100deg, #b30c35, #f02d50) !important; box-shadow: 0 0 22px rgba(255,49,84,.28);
+}
+.bg-gray-800, .bg-gray-900 { background-color: transparent; }
+#exploit-main-screen { background: transparent !important; }
+#DebugConsole { background: rgba(0,0,0,.68) !important; border: 1px solid rgba(255,49,84,.22); color: #ffb3c0 !important; border-radius: 12px !important; }
+.tabs { background: rgba(30,3,10,.98) !important; border-color: var(--Azrael-line) !important; }
+#default-tab button { color: #e7aab5; }
+#default-tab button.border-blue-600, #default-tab button[aria-selected="true"] { color: var(--Azrael-cyan) !important; border-color: var(--Azrael-cyan) !important; }
+#payloadsGrid [role="tabpanel"] { background: rgba(35,4,12,.88) !important; border: 1px solid rgba(255,49,84,.16); border-radius: 12px; }
+input, select { background-color: #260710 !important; color: var(--Azrael-text) !important; border-color: var(--Azrael-line) !important; }
+#about-popup-overlay, #settings-popup-overlay, #theme-popup-overlay { backdrop-filter: blur(8px); }
+@media (max-width: 700px) {
+  #initial-screen::before { top: 82px; font-size: 13px; letter-spacing: .16em; }
+  #initial-screen > header { top: 14px !important; left: 12px !important; right: 12px !important; justify-content: space-between; }
+  #initial-screen > header > div { display: flex; gap: 5px; }
+  #updateCache { font-size: 11px; }
+  #ps-logo-container { padding: 1.4rem !important; }
+  #ps-logo { width: 5.5rem !important; height: 5.5rem !important; }
+  #choosejb-initial { width: min(100%, 430px); padding: 1rem !important; }
+}
+
+
+/* Azrael Red Moon palette overrides */
+.bg-gray-900, .bg-gray-800, .bg-gray-700,
+.bg-gray-700\/60, .hover\:bg-gray-700:hover,
+.hover\:bg-gray-800:hover {
+  background-color: rgba(18, 3, 7, .82) !important;
+}
+.bg-blue-600, .hover\:bg-blue-700:hover,
+a.bg-blue-600, button.bg-blue-600 {
+  background: linear-gradient(110deg, #790b27, #c5163f) !important;
+  color: #fff4f5 !important;
+}
+.border-blue-500, .focus-within\:border-blue-500:focus-within,
+.border-blue-600, .text-blue-400, .text-blue-500 {
+  border-color: #ff3154 !important;
+  color: #ff9aaa !important;
+}
+button:hover, a:hover {
+  --tw-ring-color: rgba(255, 49, 84, .45);
+}
+#ps-logo-container {
+  background: linear-gradient(145deg, rgba(255,49,84,.18), rgba(105,0,25,.22)) !important;
+  border-color: rgba(255,49,84,.55) !important;
+  box-shadow: 0 0 32px rgba(255,20,60,.18), inset 0 0 24px rgba(255,49,84,.08) !important;
+}
+#ps-logo {
+  filter: drop-shadow(0 0 12px rgba(255,49,84,.65)) !important;
+  fill: #ff3154 !important;
+}
+.tabs, #DebugConsole, #payloadsGrid [role="tabpanel"] {
+  border-color: rgba(255,49,84,.24) !important;
+}
+
+
+/* Azrael RED MOON — global blue/gray replacement */
+:root {
+  --tw-ring-color: rgba(255, 49, 84, .5);
+  accent-color: #ff3154;
+}
+* {
+  scrollbar-color: #a90d31 #160309;
+}
+*:focus-visible {
+  outline-color: #ff3154 !important;
+  --tw-ring-color: rgba(255,49,84,.5) !important;
+}
+/* Tailwind blue, sky, cyan and indigo utilities */
+[class*="bg-blue-"], [class*="bg-sky-"], [class*="bg-cyan-"], [class*="bg-indigo-"] {
+  background-color: #65091f !important;
+  background-image: linear-gradient(110deg, #65091f, #b51238) !important;
+}
+[class*="text-blue-"], [class*="text-sky-"], [class*="text-cyan-"], [class*="text-indigo-"] {
+  color: #ff9aaa !important;
+}
+[class*="border-blue-"], [class*="border-sky-"], [class*="border-cyan-"], [class*="border-indigo-"] {
+  border-color: rgba(255,49,84,.65) !important;
+}
+[class*="ring-blue-"], [class*="ring-sky-"], [class*="ring-cyan-"], [class*="ring-indigo-"] {
+  --tw-ring-color: rgba(255,49,84,.55) !important;
+}
+[class*="from-blue-"], [class*="from-sky-"], [class*="from-cyan-"], [class*="from-indigo-"] {
+  --tw-gradient-from: #65091f var(--tw-gradient-from-position) !important;
+  --tw-gradient-to: rgba(101,9,31,0) var(--tw-gradient-to-position) !important;
+}
+[class*="to-blue-"], [class*="to-sky-"], [class*="to-cyan-"], [class*="to-indigo-"] {
+  --tw-gradient-to: #c5163f var(--tw-gradient-to-position) !important;
+}
+[class*="hover\\:bg-blue-"]:hover, [class*="hover\\:bg-sky-"]:hover,
+[class*="hover\\:bg-cyan-"]:hover, [class*="hover\\:bg-indigo-"]:hover {
+  background-color: #c5163f !important;
+  background-image: linear-gradient(110deg, #850d29, #e1264d) !important;
+}
