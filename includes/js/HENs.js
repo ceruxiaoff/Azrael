@@ -13,8 +13,9 @@ var HEN_BASE_PATH   = './includes/payloads/HEN/';
 var DEFAULT_HEN     = "GoldHEN";
 
 function GoldHEN() {
-    var version = storage.getString('GHVer', GOLDHEN_DEFAULT);
-    var filename = GOLDHEN_VERSIONS[version] || GOLDHEN_VERSIONS[GOLDHEN_DEFAULT];
+    // Always use the GoldHEN payload shipped as the Azrael default.
+    var filename = GOLDHEN_VERSIONS[GOLDHEN_DEFAULT];
+    storage.set('GHVer', GOLDHEN_DEFAULT);
     storage.session.set('payload_path', HEN_BASE_PATH + filename);
 }
 
@@ -42,25 +43,16 @@ function chooseHEN() {
 }
 
 function setGoldHENVer(value) {
-    // Run centralized check
-    if (!isGoldHENVersionAllowed(value)) {
-        alert(window.lang.unsupportedFirmware + user.ps4Fw);
-        value = GOLDHEN_DEFAULT;
-        // reset to latest version if firmware doesn't support older GoldHEN versions
-        var goldHenRadio = document.querySelector('input[name="goldhen"][value="' + GOLDHEN_DEFAULT + '"]');
-        if (goldHenRadio) goldHenRadio.checked = true;
-    }
-    if (!GOLDHEN_VERSIONS[value]) {
-        value = GOLDHEN_DEFAULT;
-    }
-    storage.set('GHVer', value);
+    // Azrael is configured to always use its bundled default GoldHEN payload.
+    var goldHenRadio = document.querySelector('input[name="goldhen"][value="' + GOLDHEN_DEFAULT + '"]');
+    if (goldHenRadio) goldHenRadio.checked = true;
+    storage.set('GHVer', GOLDHEN_DEFAULT);
 }
 
 function loadGoldHENVer() {
-    var goldHenVer = storage.getString('GHVer', GOLDHEN_DEFAULT);
-    // Fall back to default if stored value is no longer valid
-    if (!GOLDHEN_VERSIONS[goldHenVer]) goldHenVer = GOLDHEN_DEFAULT;
-    var goldHenRadio = document.querySelector('input[name="goldhen"][value="' + goldHenVer + '"]');
+    // Ignore any previously saved selection and always show the bundled default.
+    storage.set('GHVer', GOLDHEN_DEFAULT);
+    var goldHenRadio = document.querySelector('input[name="goldhen"][value="' + GOLDHEN_DEFAULT + '"]');
     if (goldHenRadio) goldHenRadio.checked = true;
 }
 
