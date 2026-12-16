@@ -8,7 +8,7 @@ var GOLDHEN_VERSIONS = {
     'GHv2.4b18.8':  'goldhen_v2.4b18.8.bin',
 };
 
-var GOLDHEN_DEFAULT = 'GHv2.4b18.14-spoofer-14.02-corefix'; // Default GoldHEN 14.02 Spoofer CoreFix
+var GOLDHEN_DEFAULT = 'GHv2.4b18.14'; // Default: standard GoldHEN v2.4b18.14
 var HEN_BASE_PATH   = './includes/payloads/HEN/';
 var DEFAULT_HEN     = "GoldHEN";
 
