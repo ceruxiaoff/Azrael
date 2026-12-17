@@ -8,16 +8,14 @@ var GOLDHEN_VERSIONS = {
     'GHv2.4b18.8':  'goldhen_v2.4b18.8.bin',
 };
 
-var GOLDHEN_DEFAULT = 'GHv2.4b18.14-spoofer-14.02-corefix'; // Default GoldHEN choice
+var GOLDHEN_DEFAULT = 'GHv2.4b18.14-spoofer-14.02-corefix'; // Default GoldHEN 14.02 Spoofer CoreFix
 var HEN_BASE_PATH   = './includes/payloads/HEN/';
 var DEFAULT_HEN     = "GoldHEN";
 
 function GoldHEN() {
-    // Load the version selected by the user; fall back to the default if invalid.
-    var selectedVersion = storage.get('GHVer') || GOLDHEN_DEFAULT;
-    if (!GOLDHEN_VERSIONS[selectedVersion]) selectedVersion = GOLDHEN_DEFAULT;
-    var filename = GOLDHEN_VERSIONS[selectedVersion];
-    storage.set('GHVer', selectedVersion);
+    // Always use the GoldHEN payload shipped as the Azrael default.
+    var filename = GOLDHEN_VERSIONS[GOLDHEN_DEFAULT];
+    storage.set('GHVer', GOLDHEN_DEFAULT);
     storage.session.set('payload_path', HEN_BASE_PATH + filename);
 }
 
@@ -45,20 +43,16 @@ function chooseHEN() {
 }
 
 function setGoldHENVer(value) {
-    // Save the user's selection and update the payload path immediately.
-    if (!GOLDHEN_VERSIONS[value]) value = GOLDHEN_DEFAULT;
-    storage.set('GHVer', value);
-    if (user.currentJbFlavor !== 'PS4HEN' && user.currentJbFlavor !== 'nexHEN') {
-        storage.session.set('payload_path', HEN_BASE_PATH + GOLDHEN_VERSIONS[value]);
-    }
+    // Azrael is configured to always use its bundled default GoldHEN payload.
+    var goldHenRadio = document.querySelector('input[name="goldhen"][value="' + GOLDHEN_DEFAULT + '"]');
+    if (goldHenRadio) goldHenRadio.checked = true;
+    storage.set('GHVer', GOLDHEN_DEFAULT);
 }
 
 function loadGoldHENVer() {
-    // Restore the saved selection and mark its radio button.
-    var selectedVersion = storage.get('GHVer') || GOLDHEN_DEFAULT;
-    if (!GOLDHEN_VERSIONS[selectedVersion]) selectedVersion = GOLDHEN_DEFAULT;
-    storage.set('GHVer', selectedVersion);
-    var goldHenRadio = document.querySelector('input[name="goldhen"][value="' + selectedVersion + '"]');
+    // Ignore any previously saved selection and always show the bundled default.
+    storage.set('GHVer', GOLDHEN_DEFAULT);
+    var goldHenRadio = document.querySelector('input[name="goldhen"][value="' + GOLDHEN_DEFAULT + '"]');
     if (goldHenRadio) goldHenRadio.checked = true;
 }
 
