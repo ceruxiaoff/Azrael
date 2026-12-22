@@ -257,7 +257,8 @@ function getCachePage(fwVersion) {
         { min: 12.00, max: 12.52, page: 'cache12xx.html' },
         { min: 13.00, max: 13.00, page: 'cache1300.html' },
         { min: 13.02, max: 13.52, page: 'cache1302-1352.html' },
-        { min: 14.00, max: 14.02, page: 'cache140x.html' },\n        { min: 14.04, max: 14.04, page: 'cache1404.html' },
+        { min: 14.00, max: 14.02, page: 'cache140x.html' },
+        { min: 14.04, max: 14.04, page: 'cache1404.html' },
     ];
 
     var matchedPage = 'cachePayloads.html';
