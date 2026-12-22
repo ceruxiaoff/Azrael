@@ -1,4 +1,11 @@
 // Firmware detection and exploit chain visibility management.
+// Local fallback prevents settings initialization from failing if utilities.js is stale in cache.
+if (typeof isPS4Console !== 'function') {
+    function isPS4Console() {
+        var ua = (typeof navigator !== 'undefined' && navigator.userAgent) ? navigator.userAgent : '';
+        return /PlayStation 4|PS4/i.test(ua) || (typeof window !== 'undefined' && typeof window.ps4Fw !== 'undefined' && !!window.ps4Fw);
+    }
+}
 
 function CheckFW() {
     var userAgent = navigator.userAgent;
