@@ -1,3 +1,18 @@
+// Ensure firmware support check is available globally even if firmware.js was cached/loaded in a different scope.
+if (typeof window.isFirmwareSupported !== 'function') {
+    window.isFirmwareSupported = function (fw) {
+        var n = parseFloat(fw);
+        if (isNaN(n)) return false;
+        var ranges = [
+            [4.50,5.07],[6.70,6.72],[7.00,9.60],[9.00,11.02],
+            [10.00,12.02],[12.50,13.00],[12.50,13.52],[13.52,14.00],
+            [9.00,14.02],[14.04,14.04]
+        ];
+        return ranges.some(function (r) { return n >= r[0] && n <= r[1]; });
+    };
+}
+var isFirmwareSupported = window.isFirmwareSupported;
+
 // Firmware detection and exploit chain visibility management.
 // Define this at script top-level (not inside a block) so classic scripts
 // expose it globally to CheckFW(), events.js and jailbreak.js.
@@ -50,7 +65,7 @@ window.CheckFW = function CheckFW() {
         user.ps4Fw = fwVersion;
 
         var fwNum = parseFloat(fwVersion);
-        var supported = isFirmwareSupported(fwNum);
+        var supported = (typeof window.isFirmwareSupported === 'function') ? window.isFirmwareSupported(fwNum) : false;
         updateHenFlavorVisibility(fwVersion);
         if (supported) {
             ui.ps4FwStatus.style.color = 'green';
