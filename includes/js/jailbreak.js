@@ -237,7 +237,8 @@ async function initLanguage() {
 // Load settings
 async function loadSettings() {
   try {
-    CheckFW();
+    if (typeof window.CheckFW === 'function') { window.CheckFW(); }
+    else { console.warn('CheckFW unavailable; continuing settings initialization without firmware filtering.'); }
     loadJbFlavor();
     await initLanguage();
     loadTheme();
