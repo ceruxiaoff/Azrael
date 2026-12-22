@@ -1,3 +1,11 @@
+// Global fallback for PS4 detection, kept in this main script too.
+var isPS4Console = (typeof window.isPS4Console === 'function')
+  ? window.isPS4Console
+  : function () {
+      var ua = (typeof navigator !== 'undefined' && navigator.userAgent) ? navigator.userAgent : '';
+      return /PlayStation 4|PS4/i.test(ua) || (typeof window !== 'undefined' && !!window.ps4Fw);
+    };
+
 // Ensure helper exists in this script's own global scope even if earlier scripts are stale.
 var isPS4Console = (typeof window.isPS4Console === 'function')
   ? window.isPS4Console
