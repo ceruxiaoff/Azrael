@@ -855,7 +855,7 @@
     </script>
     <script src="./includes/js/storage.js"></script>
     <script src="./includes/js/testMode.js"></script>
-    <script src="./includes/js/firmware.js"></script>
+    <script src="./includes/js/firmware.js?azraelfix=20261222"></script>
     <script>
 // Global compatibility helper defined before all Azrael scripts.
 window.isPS4Console = window.isPS4Console || function () {
@@ -863,25 +863,25 @@ window.isPS4Console = window.isPS4Console || function () {
     return /PlayStation 4|PS4/i.test(ua) || (typeof window.ps4Fw !== 'undefined' && !!window.ps4Fw);
 };
 </script>
-<script src="./includes/js/utilities.js"></script>
-    <script src="./includes/js/HENs.js"></script>
-    <script src="./includes/js/checkFw.js"></script>
+<script src="./includes/js/utilities.js?azraelfix=20261222"></script>
+    <script src="./includes/js/HENs.js?azraelfix=20261222"></script>
+    <script src="./includes/js/checkFw.js?azraelfix=20261222"></script>
     <!-- Choose jailbreak.js or jailbreak-legacy.js for older browsers, generated with Babel -->
     <script id="main-logic-loader">
         (function () {
             var isModern = 'noModule' in document.createElement('script');
-            var scriptPath = isModern ? './includes/js/jailbreak.js' : './includes/js/jailbreak-legacy.js';
+            var scriptPath = isModern ? './includes/js/jailbreak.js?azraelfix=20261222' : './includes/js/jailbreak-legacy.js';
             document.write('<script src="' + scriptPath + '"><\/script>');
         })();
     </script>
-    <script src="./includes/js/initial.js"></script>
-    <script src="./includes/js/cache.js"></script>
+    <script src="./includes/js/initial.js?azraelfix=20261222"></script>
+    <script src="./includes/js/cache.js?azraelfix=20261222"></script>
     <script src="./includes/js/deliverPayload.js"></script>
     <script src="./includes/js/payloadsList.js"></script>
     <script src="./includes/js/design.js"></script>
     <script src="./includes/js/language.js"></script>
     <script src="./includes/js/autoJbRetry.js"></script>
-    <script src="./includes/js/events.js"></script>
+    <script src="./includes/js/events.js?azraelfix=20261222"></script>
     <script src="./includes/js/payloadsHandler.js"></script>
     <script>
         document.addEventListener('DOMContentLoaded', function () {
