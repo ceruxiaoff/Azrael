@@ -11,7 +11,7 @@ window.isPS4Console = function () {
 if (typeof window.getPs4FwVersion !== 'function') {
     window.getPs4FwVersion = function () {
         var ua = (typeof navigator !== 'undefined' && navigator.userAgent) ? navigator.userAgent : '';
-        var match = ua.match(/PlayStation 4\\/([0-9.]+)/);
+        var match = ua.match(/PlayStation 4\/([0-9.]+)/);
         if (match) return match[1];
         var start = ua.indexOf('5.0 (') + 19;
         var end = ua.indexOf(') Apple');
@@ -24,7 +24,7 @@ var getPs4FwVersion = window.getPs4FwVersion;
 // Fallback parser so loadSettings doesn't depend on firmware.js being in cache.
 window.getPs4FwVersion = window.getPs4FwVersion || function () {
     var ua = (typeof navigator !== 'undefined' && navigator.userAgent) ? navigator.userAgent : '';
-    var match = ua.match(/PlayStation 4\\/([0-9.]+)/);
+    var match = ua.match(/PlayStation 4\/([0-9.]+)/);
     if (match) return match[1];
     var start = ua.indexOf('5.0 (') + 19;
     var end = ua.indexOf(') Apple');
@@ -33,7 +33,7 @@ window.getPs4FwVersion = window.getPs4FwVersion || function () {
 };
 var getPs4FwVersion = window.getPs4FwVersion;
 
-function CheckFW() {
+window.CheckFW = function CheckFW() {
     var userAgent = navigator.userAgent;
     var ps4Console = (typeof window.isPS4Console === 'function') ? window.isPS4Console() : /PlayStation 4/i.test(navigator.userAgent);
     var fwVersion = (typeof window.getPs4FwVersion === 'function') ? window.getPs4FwVersion() : null;
