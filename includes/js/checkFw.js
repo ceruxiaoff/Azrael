@@ -1,14 +1,14 @@
 // Firmware detection and exploit chain visibility management.
 // Define this at script top-level (not inside a block) so classic scripts
 // expose it globally to CheckFW(), events.js and jailbreak.js.
-function isPS4Console() {
+window.isPS4Console = function () {
     var ua = (typeof navigator !== 'undefined' && navigator.userAgent) ? navigator.userAgent : '';
     return /PlayStation 4|PS4/i.test(ua) || (typeof window !== 'undefined' && typeof window.ps4Fw !== 'undefined' && !!window.ps4Fw);
-}
+};
 
 function CheckFW() {
     var userAgent = navigator.userAgent;
-    var ps4Console = isPS4Console();
+    var ps4Console = (typeof window.isPS4Console === 'function') ? window.isPS4Console() : /PlayStation 4/i.test(navigator.userAgent);
     var fwVersion = getPs4FwVersion();
     var isLocalServer = isLocalIP(window.location.hostname);
 
