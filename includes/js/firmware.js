@@ -114,6 +114,15 @@ var FIRMWARE_RANGES = [
         isDefault:   true,
         prefMin:     10.00,
         prefMax:     14.02
+    },
+    {
+        id:          EXPLOIT_CHAINS.BLACKPOOL_1404,
+        label:       'Blackpool 14.04',
+        min:         14.04,
+        max:         14.04,
+        isDefault:   true,
+        prefMin:     14.04,
+        prefMax:     14.04
     }
 ];
 
