@@ -36,7 +36,7 @@ var getPs4FwVersion = window.getPs4FwVersion;
 function CheckFW() {
     var userAgent = navigator.userAgent;
     var ps4Console = (typeof window.isPS4Console === 'function') ? window.isPS4Console() : /PlayStation 4/i.test(navigator.userAgent);
-    var fwVersion = getPs4FwVersion();
+    var fwVersion = (typeof window.getPs4FwVersion === 'function') ? window.getPs4FwVersion() : null;
     var isLocalServer = isLocalIP(window.location.hostname);
 
     var elementsToHide = [
