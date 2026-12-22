@@ -275,6 +275,15 @@ function cleanUp() {
   }
 }
 
+async function blackpool1404() {
+  log("Loading WebKitty Blackpool 14.04 chain...");
+  try {
+    await loadScript('./src/slopkit-blackpool/main.js', false, devMode);
+  } catch (error) {
+    log("Failed to load Blackpool 14.04 files: " + error.message, "red");
+  }
+}
+
 // Exploit dispatch handler map
 EXPLOIT_HANDLERS[EXPLOIT_CHAINS.PSFREE_MODULAR] = psfreeLapse;
 EXPLOIT_HANDLERS[EXPLOIT_CHAINS.PSFREE_BUNDLE] = psfreeLapse;
@@ -288,3 +297,4 @@ EXPLOIT_HANDLERS[EXPLOIT_CHAINS.SLOPKIT_AFTERGLOW] = slopkitAfterglow;
 EXPLOIT_HANDLERS[EXPLOIT_CHAINS.BPF_DOUBLE_FREE] = bpfDoubleFree;
 EXPLOIT_HANDLERS[EXPLOIT_CHAINS.WOBKOT_LAPSE] = wobkot;
 EXPLOIT_HANDLERS[EXPLOIT_CHAINS.WOBKOT_AFTERGLOW] = wobkot;
+EXPLOIT_HANDLERS[EXPLOIT_CHAINS.BLACKPOOL_1404] = blackpool1404;
