@@ -12,6 +12,8 @@ CACHE:
 ../../../includes/assets/icons/peeking-cat.svg
 ../../../includes/assets/icons/webkitty.svg
 ../../../includes/assets/icons/cat-face.svg
+../../../includes/css/Azrael-theme.css
+../../../includes/assets/Azrael-red-moon-girl.jpg
 ../../../includes/css/colors/default.css
 ../../../includes/css/colors/vibrant.css
 ../../../includes/css/colors/catppuccino.css
