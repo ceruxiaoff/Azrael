@@ -1,5 +1,11 @@
 // Shared functions used by both index.html and exploit.html.
 
+// Detect a PS4 browser without relying on a separate helper script.
+function isPS4Console() {
+    var ua = (navigator && navigator.userAgent) ? navigator.userAgent : '';
+    return /PlayStation 4|PS4/i.test(ua) || (typeof window.ps4Fw !== 'undefined' && !!window.ps4Fw);
+}
+
 function sleep(ms) {
     ms = ms || 0;
     return new Promise(function (resolve) { setTimeout(resolve, ms); });
