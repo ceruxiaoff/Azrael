@@ -856,7 +856,14 @@
     <script src="./includes/js/storage.js"></script>
     <script src="./includes/js/testMode.js"></script>
     <script src="./includes/js/firmware.js"></script>
-    <script src="./includes/js/utilities.js"></script>
+    <script>
+// Global compatibility helper defined before all Azrael scripts.
+window.isPS4Console = window.isPS4Console || function () {
+    var ua = (typeof navigator !== 'undefined' && navigator.userAgent) ? navigator.userAgent : '';
+    return /PlayStation 4|PS4/i.test(ua) || (typeof window.ps4Fw !== 'undefined' && !!window.ps4Fw);
+};
+</script>
+<script src="./includes/js/utilities.js"></script>
     <script src="./includes/js/HENs.js"></script>
     <script src="./includes/js/checkFw.js"></script>
     <!-- Choose jailbreak.js or jailbreak-legacy.js for older browsers, generated with Babel -->
